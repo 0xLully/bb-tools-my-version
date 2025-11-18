@@ -1,0 +1,4 @@
+[console_scripts]
+bb-discord-bot = bb_discord_bot.cli:run
+bb-report = bb_reporter.cli:app
+bb-scan = bb_scanner.cli:app

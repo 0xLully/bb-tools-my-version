@@ -1,0 +1,4 @@
+{% if not summary %}
+{% set summary = "SSRF lets the attacker coerce the server to fetch arbitrary URLs, including internal services." %}
+{% endif %}
+{% include "base_report.md.j2" %}

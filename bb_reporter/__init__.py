@@ -1,0 +1,1 @@
+"""Automated vulnerability report generator."""

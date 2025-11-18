@@ -1,0 +1,8 @@
+admin
+login
+api
+assets
+js
+css
+images
+backup

@@ -1,0 +1,4 @@
+{% if not summary %}
+{% set summary = "This report documents a vulnerability affecting the specified target." %}
+{% endif %}
+{% include "base_report.md.j2" %}

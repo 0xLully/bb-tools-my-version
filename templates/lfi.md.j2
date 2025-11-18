@@ -1,0 +1,4 @@
+{% if not summary %}
+{% set summary = "Local File Inclusion lets attackers read server files via crafted path traversal inputs." %}
+{% endif %}
+{% include "base_report.md.j2" %}

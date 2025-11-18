@@ -1,0 +1,4 @@
+{% if not summary %}
+{% set summary = "SQL injection enables arbitrary query execution and direct access to sensitive data." %}
+{% endif %}
+{% include "base_report.md.j2" %}

@@ -1,0 +1,3 @@
+amass not found on PATH; run scripts/bootstrap_tools.ps1
+findomain not found on PATH; run scripts/bootstrap_tools.ps1
+subfinder not found on PATH; run scripts/bootstrap_tools.ps1

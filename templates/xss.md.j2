@@ -1,0 +1,4 @@
+{% if not summary %}
+{% set summary = "Reflected XSS allows attackers to run JavaScript within victim browsers when they click a crafted link." %}
+{% endif %}
+{% include "base_report.md.j2" %}

@@ -1,0 +1,4 @@
+{% if not summary %}
+{% set summary = "Broken access control/IDOR lets attackers read or modify other users' data by tampering identifiers." %}
+{% endif %}
+{% include "base_report.md.j2" %}

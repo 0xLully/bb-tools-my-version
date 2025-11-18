@@ -1,0 +1,42 @@
+{
+  "target": "https://example.com",
+  "workspace": "data\\runs\\1763483089-example-com",
+  "stages": [
+    {
+      "name": "subdomains",
+      "success": true,
+      "details": "Collected 3 unique subdomains",
+      "output": "data\\runs\\1763483089-example-com\\subdomains.txt"
+    },
+    {
+      "name": "live_hosts",
+      "success": true,
+      "details": "Detected 0 live hosts",
+      "output": "data\\runs\\1763483089-example-com\\live-hosts.txt"
+    },
+    {
+      "name": "port_scan",
+      "success": false,
+      "details": "nmap missing",
+      "output": "data\\runs\\1763483089-example-com\\nmap.txt"
+    },
+    {
+      "name": "content_discovery",
+      "success": false,
+      "details": "ffuf missing",
+      "output": "data\\runs\\1763483089-example-com\\ffuf.json"
+    },
+    {
+      "name": "endpoint_scrape",
+      "success": true,
+      "details": "Processed 0 endpoint sources",
+      "output": "data\\runs\\1763483089-example-com\\javascript-endpoints.txt"
+    },
+    {
+      "name": "screenshots",
+      "success": false,
+      "details": "gowitness missing",
+      "output": "data\\runs\\1763483089-example-com\\gowitness.log"
+    }
+  ]
+}

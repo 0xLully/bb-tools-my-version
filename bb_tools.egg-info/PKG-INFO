@@ -1,0 +1,82 @@
+Metadata-Version: 2.4
+Name: bb-tools
+Version: 0.1.0
+Summary: Bug Bounty Toolkit: Discord recon bot, automated report generator, and standalone scanner
+Author: Bug Bounty Toolkit
+Keywords: bug bounty,security,discord,automation,scanner
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: Apache Software License
+Classifier: Operating System :: OS Independent
+Classifier: Topic :: Security
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: aiofiles>=23.2
+Requires-Dist: aiohttp>=3.9
+Requires-Dist: click>=8.1
+Requires-Dist: discord.py>=2.4
+Requires-Dist: httpx[socks]>=0.27
+Requires-Dist: jinja2>=3.1
+Requires-Dist: markdown-it-py>=3.0
+Requires-Dist: orjson>=3.9
+Requires-Dist: pydantic>=2.7
+Requires-Dist: pydantic-settings>=2.2
+Requires-Dist: python-dotenv>=1.0
+Requires-Dist: rich>=13.7
+Requires-Dist: typer>=0.12
+Requires-Dist: weasyprint>=61
+Provides-Extra: discord
+Requires-Dist: discord.py>=2.4; extra == "discord"
+Provides-Extra: reports
+Requires-Dist: jinja2>=3.1; extra == "reports"
+Requires-Dist: weasyprint>=61; extra == "reports"
+Requires-Dist: markdown-it-py>=3.0; extra == "reports"
+Provides-Extra: scanner
+Requires-Dist: aiohttp>=3.9; extra == "scanner"
+Requires-Dist: httpx[socks]>=0.27; extra == "scanner"
+Requires-Dist: aiofiles>=23.2; extra == "scanner"
+Provides-Extra: all
+Requires-Dist: discord.py>=2.4; extra == "all"
+Requires-Dist: jinja2>=3.1; extra == "all"
+Requires-Dist: weasyprint>=61; extra == "all"
+Requires-Dist: markdown-it-py>=3.0; extra == "all"
+Requires-Dist: aiohttp>=3.9; extra == "all"
+Requires-Dist: httpx[socks]>=0.27; extra == "all"
+Requires-Dist: aiofiles>=23.2; extra == "all"
+
+# Bug Bounty Toolkit
+
+Three productivity-focused tools for modern bug bounty workflows:
+
+1. **Discord Recon Bot** — Slash command `/scan <url>` that orchestrates Subfinder, Amass, Findomain, Nmap, ffuf/feroxbuster, httpx, and gowitness, then zips results back into Discord.
+2. **Auto Report Generator** — CLI (with optional web UI) that turns structured findings into Markdown/JSON/PDF deliverables, and pings Discord webhooks whenever new reports or bounty programs appear.
+3. **Standalone Auto-Scanner** — Local recon + baseline vulnerability scanner that outputs organized artifacts (`results/<target>/...`) and a final Markdown summary.
+
+## Repository Layout
+```
+bb_core/           # Shared helpers (config, logging, subprocess runners)
+bb_discord_bot/    # Discord bot entrypoint + recon pipeline
+bb_reporter/       # Report generator CLI + API server
+bb_scanner/        # Standalone recon + vuln scanner
+templates/         # Jinja2 templates for reports
+reports/           # Generated reports land here
+results/           # Standalone scanner output folders
+scripts/           # Bootstrap + helper scripts
+docs/              # Architecture notes and design docs
+```
+
+## Getting Started
+1. Install Python 3.11+.
+2. (Optional) Create and activate a virtual environment.
+3. Install dependencies:
+   ```bash
+   pip install -e .[all]
+   ```
+4. Copy `.env.example` to `.env`, then populate the Discord bot token, webhook URLs, and any API keys.
+5. Install the required external binaries (Subfinder, Amass, Findomain, ffuf, feroxbuster, httpx/httprobe, gowitness, Nmap). Run `scripts/bootstrap_tools.ps1` on Windows or `scripts/bootstrap_tools.sh` on Linux/macOS for helper checks (coming soon).
+
+## Entrypoints
+- `bb-discord-bot` — Run the Discord bot (registers slash commands automatically).
+- `bb-report` — CLI to create/export vulnerability reports.
+- `bb-scan` — Standalone recon + vuln scanner.
+
+See `docs/architecture.md` for deeper implementation notes and roadmap.
